@@ -1,0 +1,2 @@
+No login error displayed. Login successful.
+Menu items vales are: All Items , Dynamic Catalog , About , Logout , Reset App State

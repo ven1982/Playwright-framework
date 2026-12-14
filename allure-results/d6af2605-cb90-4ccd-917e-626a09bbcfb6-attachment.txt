@@ -1,0 +1,5 @@
+SelectAll checkboxes status is: true
+First checkbox status is: false
+SelectAll checkbox indeterminate state is: true
+All other checkboxes status are: [ true, true, true, true, true, true ]
+SelectAll checkbox status is: false
