@@ -138,13 +138,14 @@ test('Verify dropdown selections', async ({ page }) => {
     const countryDropdown = page.getByTestId('dropdown-country');
 
     //navigate to the page and verify the dropdown is visible
-    await expect(countryDropdown).toBeVisible();
-    await page.waitForTimeout(7000); //wait for 7 second to ensure the dropdown is fully loaded
+    await countryDropdown.selectOption({ label: 'Canada' });
+    //await page.waitForTimeout(7000); //wait for 7 second to ensure the dropdown is fully loaded
 
     //wait until the dropdown value is not empty
     //await page.waitForFunction((dropdown) => dropdown.value !== '', countryDropdown);
 
     //select a country from the dropdown
+    await expect(countryDropdown).toHaveValue('canada');
     const selectedValue = await countryDropdown.inputValue();
 
     //wait until the selected value is updated
