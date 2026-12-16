@@ -32,8 +32,8 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     launchOptions: {
-      slowMo: 1000,
-      headless: false
+      slowMo: 1000
+      //,headless: false
     },
     screenshot: "on",
     video: "on",
