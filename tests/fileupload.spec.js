@@ -10,6 +10,7 @@ test(`Verify File Upload Functionality`, async ({ page }) => {
     await page.getByRole('button', { name: 'Upload' }).click();
 
     await expect(page.locator('//h3')).toHaveText('File Uploaded!');
+    const message = await page.locator('//h3').textContent();
 
     await expect(page.locator('//div[@id="uploaded-files"]')).toHaveText('PDF_Test_file.pdf');
     
@@ -19,5 +20,6 @@ test(`Verify File Upload Functionality`, async ({ page }) => {
     await page.locator('[class="no-js"]')
         .screenshot({ path: 'screenshots/fileuploadfull.png', fullPage: true, animations: 'disabled', type: 'png' });
 
+    console.log(message);
 })
 
