@@ -5,13 +5,13 @@ test(`Verify File Upload Functionality`, async ({ page }) => {
     await page.goto("https://the-internet.herokuapp.com/upload");
 
     await page.getByRole('button', { name: 'Choose File' })
-        .setInputFiles("./UploadTestFiles/PDF_Test_File.pdf");
+        .setInputFiles("./UploadTestFiles/PDF_Test_file.pdf");
 
     await page.getByRole('button', { name: 'Upload' }).click();
 
     await expect(page.locator('//h3')).toHaveText('File Uploaded!');
 
-    await expect(page.locator('//div[@id="uploaded-files"]')).toHaveText('PDF_Test_File.pdf');
+    await expect(page.locator('//div[@id="uploaded-files"]')).toHaveText('PDF_Test_file.pdf');
     
     await page.locator('//div[@id="uploaded-files"]')
         .screenshot({ path: 'screenshots/fileupload.png', animations: 'disabled', type: 'png' });
