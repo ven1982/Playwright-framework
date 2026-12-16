@@ -9,9 +9,9 @@ test(`Verify File Upload Functionality`, async ({ page }) => {
 
     await page.getByRole('button', { name: 'Upload' }).click();
 
-    expect(page.locator('//h3')).toHaveText('File Uploaded!');
+    await expect(page.locator('//h3')).toHaveText('File Uploaded!');
 
-    expect(await page.locator('//div[@id="uploaded-files"]')).toHaveText('PDF_Test_File.pdf');
+    await expect(page.locator('//div[@id="uploaded-files"]')).toHaveText('PDF_Test_File.pdf');
     
     await page.locator('//div[@id="uploaded-files"]')
         .screenshot({ path: 'screenshots/fileupload.png', animations: 'disabled', type: 'png' });
